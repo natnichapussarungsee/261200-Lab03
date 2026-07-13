@@ -1,13 +1,17 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+public static void main(String[] args) {
+    int currentYear = 2026;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
-    }
+    // Test valid patient
+    Patient validPt = new Patient(1001, "John Doe", 1978, 175.5, 78.0 , "A" , "123-456-7890");
+    System.out.println(validPt.getDetails(currentYear));
+    System.out.printf("Patient BMI: %.2f%n", validPt.getBMI());
+
+    // Test invalid patient
+    Patient invalidPt = new Patient(1002, "Joe Dohn", 1990, -160.0, -65.0, "Unknown", "Unknown");
+    System.out.println(invalidPt.getDetails(currentYear));
+
+    //Test invalid currentYear
+    currentYear = 1026;
+    System.out.println(validPt.getDetails(currentYear));
 }
+
